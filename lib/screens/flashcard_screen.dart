@@ -41,6 +41,14 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           Expanded(
             child: GestureDetector(
               onTap: () => setState(() => _showMeaning = !_showMeaning),
+              onHorizontalDragEnd: (details) {
+                final velocity = details.primaryVelocity ?? 0;
+                if (velocity < -200) {
+                  _next();
+                } else if (velocity > 200) {
+                  _prev();
+                }
+              },
               child: Center(
                 child: Card(
                   margin: const EdgeInsets.all(24),
@@ -72,14 +80,26 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             ),
           ),
           Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Text('카드를 좌우로 넘기거나 아래 버튼을 누르세요',
+                style: Theme.of(context).textTheme.bodySmall,
+                textAlign: TextAlign.center),
+          ),
+          Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                IconButton(
-                    icon: const Icon(Icons.arrow_back), onPressed: _prev),
-                IconButton(
-                    icon: const Icon(Icons.arrow_forward), onPressed: _next),
+                FilledButton.icon(
+                  onPressed: _prev,
+                  icon: const Icon(Icons.arrow_back),
+                  label: const Text('이전 단어'),
+                ),
+                FilledButton.icon(
+                  onPressed: _next,
+                  icon: const Icon(Icons.arrow_forward),
+                  label: const Text('다음 단어'),
+                ),
               ],
             ),
           ),
